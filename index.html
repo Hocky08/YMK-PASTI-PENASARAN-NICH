@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk YANG MAHA MULIA KANJENG RATU ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    background: #F08080;
+}
+
+/* ===== JUDUL UTAMA ===== */
+.romanticTitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 65px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: romanticFade 3.5s ease forwards, glowPulse 3s ease-in-out infinite alternate;
+    text-shadow:
+        0 0 10px rgba(255,182,193,0.9),
+        0 0 20px rgba(255,105,180,0.8),
+        0 0 35px rgba(255,20,147,0.7);
+}
+
+@keyframes romanticFade {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+    from {
+        text-shadow:
+            0 0 10px rgba(255,182,193,0.7),
+            0 0 20px rgba(255,105,180,0.6),
+            0 0 30px rgba(255,20,147,0.5);
+    }
+    to {
+        text-shadow:
+            0 0 20px rgba(255,182,193,1),
+            0 0 35px rgba(255,105,180,0.9),
+            0 0 50px rgba(255,20,147,0.8);
+    }
+}
+
+.card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+}
+
+#surat {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    position: relative;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white, 0 0 15px pink;
+    animation: sparkleAnim 2s infinite ease-in-out;
+}
+
+@keyframes sparkleAnim {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.5); opacity: 0; }
+}
+
+#bgSlide {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    transition: background-image 1s ease-in-out;
+}
+
+body::after {
+    content:"";
+    position: fixed;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+#loginPage { position: relative; top: 35vh; }
+
+.card {
+    position: relative;
+    background: rgba(255,255,255,0.15);
+    margin: 30px auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 520px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(255,0,100,0.4);
+    overflow: hidden;
+}
+
+button {
+    padding:10px 20px;
+    border-radius:20px;
+    border:none;
+    font-weight:bold;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+}
+
+#mainContent { display:none; }
+</style>
+</head>
+
+<body>
+
+<div id="bgSlide"></div>
+
+<div id="loginPage">
+    <h2>💖coba masukin Password nya ya Cintakuu Kanjengku💖</h2>
+    <input type="password" id="password">
+    <br><br>
+    <button onclick="cekPassword()">Masuk</button>
+    <p id="error" style="color:yellow;"></p>
+</div>
+
+<div id="mainContent">
+    <h1 class="romanticTitle">Happy Valentine YM. Kanjeng Ratu ❤️</h1>
+
+    <div class="card">
+        <h2>Kita awet-awet yaaa💑</h2>
+        <img src="foto.jpeg" style="width:100%;border-radius:15px;">
+<h3>🗺Tempat Pertama Dimana Kita ketemu🗺 </h3>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.05785408793!2d106.6214183!3d-6.256109099999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69fd1241df957d%3A0x54681e05e22499f2!2sBABLAS%20GADING%20SERPONG!5e0!3m2!1sid!2sid!4v1770974215162!5m2!1sid!2sid" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        
+        </iframe>
+
+        <h3>kita baru bersama selama⏳:</h3>
+        <p id="countdown"></p>
+
+        <h3>💌Ada Surat Cinta dari BANG HOCKY Nich😜</h3>
+        <p id="surat"></p>
+
+        <button onclick="toggleMusic()">🎵 Musik</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="ForMyPrettiest.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+const images=["kita1.jpeg","kita2.jpeg","kita3.jpeg","kita4.jpeg","kita5.jpeg","kita6.jpeg","kita7.jpeg"];
+let index=0;
+
+function gantiBg(){
+    const bg=document.getElementById("bgSlide");
+    bg.style.backgroundImage=`url('${images[index]}')`;
+    index=(index+1)%images.length;
+}
+
+/* ENTER langsung login */
+document.addEventListener("DOMContentLoaded", function(){
+    const inputPassword = document.getElementById("password");
+    inputPassword.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){
+            cekPassword();
+        }
+    });
+});
+
+function cekPassword(){
+    const pass=document.getElementById("password").value.trim();
+    if(pass==="300126"){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        mulaiSurat();
+        buatSparkle();
+
+        /* AUTO PLAY MUSIC */
+        const music=document.getElementById("bgMusic");
+        music.play().catch(()=>{});
+    } else {
+        document.getElementById("error").innerText="YAHH PASSWORD SALAH KANJENGGG😢";
+    }
+}
+
+window.addEventListener("load", function(){
+    gantiBg();
+    setInterval(gantiBg,4000);
+
+    const tgl=new Date("2026-01-01");
+    const now=new Date();
+    document.getElementById("countdown").innerText=
+    Math.floor((now-tgl)/(1000*60*60*24))+" hari ❤️";
+});
+
+const teks=`kanjengkuu..., Menurut aku, hari Valentine itu hanyalah hari untuk memperingati kasih sayang aja. Aku kasih cokelat ini hanya sebagai memperingati saja, bukannya aku tidak mau memberikan kamu buket cokelat yang besar atau buket bunga yang mewah. Karena semua itu hanya simbol dan tidak bisa dijadikan tolak ukur rasa kasih sayang aku ke kamu.
+
+Maaf kalau aku memberikannya hanya sesederhana ini dan maaf kalo kesan nya tidak modal, karena buat aku, hari kasih sayangku ke kamu itu bukan cuman di tanggal 14 Februari aja. Tapi di setiap hari nya aku, tugas dan kewajiban aku memberikan semua kasih sayang aku ke kamu.
+
+Aku bukan tidak mampu untuk membelikan seperti orang-orang di luar sana. Tapi bagiku, memberi cokelat yang besar dan bunga mewah itu bisa di hari apa saja. Menurut aku, surprise itu nggak seru kalau sudah ada di kalender 😜. saya sayanggggggggggg banget sama anda, sama-sama jagaaa ya hubungan ini biar ga ada yang sakitin satu sama lain biar hubungan ini biar jadi hubungan ke jenjang yg lebih serius,. Aku cuman pesen temenin aku yaaa. Big thanks for you because kamu udh rela buat nunggu, buat ikut campur di proses aku yang kyk gini aku mau kita maju bareng-bareng yaa sayanggggg. sekali lagi aku minta maaf blm bisa bahagian kamu yang kyk gimana-gimana tapi asal kamu tau aku selalu berusaha buat kamu bahagia sebisa aku semampu aku. Cuman maaf cara aku berbeda dengan orang-orang di luaran sana. sekali lagi makasi yaa udh temenin aku trss, Selalu ada di smpng aku trs, kamu janji ya jangan pernah pergi kmn-kmn. nanti kamu jangan lupa panenin yaa bby kalo aku udah berhasil. aku janji dan berusaha ga akan lama-lama, cuman memang butuh proses ajaaa yang dmn prosesnya ga mulusss sayangggg. aku harap kamu bakalan ngerti aku, temnin aku ya. kamu sabar ya bby memang panjang proses nya cman kek aku ga mungkin buat kamu ikut terlibat lama-lama, aku bakalan kejar secepat-cepatnya mungkin sebisa aku mungkinnnnn, i promise bby!. kmu ttp jadi marsela yang aku kenal ya bby. Jangan pernah berubah sama aku, kalo aku atau kamu berubah sama-sama saling ingetin ya sayangggg. intinya kunci nya komunikasii yaaaaaa bby. lop you poll-polllll an maaf udah bikin penasaran di vc
+😜❤️.
+
+#maafgabisakasihapaapa  
+#bukancwogaadaeffort`;
+
+/* efek ketik */
+let i=0;
+function mulaiSurat(){
+    const el=document.getElementById("surat");
+    el.innerHTML="";
+    i=0;
+    function ketik(){
+        if(i<teks.length){
+            el.innerHTML+=teks.charAt(i);
+            i++;
+            setTimeout(ketik,25);
+        }
+    }
+    ketik();
+}
+
+/* sparkle */
+function buatSparkle(){
+    const card=document.querySelector(".card");
+    for(let i=0;i<20;i++){
+        let s=document.createElement("div");
+        s.classList.add("sparkle");
+        s.style.top=Math.random()*100+"%";
+        s.style.left=Math.random()*100+"%";
+        s.style.animationDelay=Math.random()*2+"s";
+        card.appendChild(s);
+    }
+}
+
+function toggleMusic(){
+    const m=document.getElementById("bgMusic");
+    m.paused?m.play():m.pause();
+}
+</script>
+
+</body>
+</html>
